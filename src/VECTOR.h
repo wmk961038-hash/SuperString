@@ -6,6 +6,7 @@ template <typename T>
 class VECTOR
 {
 public:
+//基础构造
     explicit VECTOR(T *pdata = nullptr, const size_t &size = 0, const size_t &capacity = 0) : _pdata(nullptr), _size(size), _capacity(capacity)
     {
         assert(size <= capacity);
@@ -19,17 +20,13 @@ public:
             }
         }
     };
-
-    VECTOR(T *pdata=nullptr){
-        
-    }
-
+//从另一个对象构造
     VECTOR(const VECTOR &other) : _pdata(nullptr), _size(other._size), _capacity(other._capacity)
     {
         this->_pdata = new T[other._capacity];
         std::copy(other._pdata, other._pdata + other._size, this->_pdata);
     }
-
+//从另一个对象赋值
     VECTOR &operator=(const VECTOR &other)
     {
         if (this != &other)
@@ -86,7 +83,14 @@ public:
         std::copy(pdata, pdata + size, this->_pdata);
     }
     
+//=====================================================================
+    bool isEmpty() const{
+        return (this->_size==0);
+    }
 
+    size_t length() const{
+        return this->getSize();
+    }
 protected:
     T *_pdata;
     size_t _size;
