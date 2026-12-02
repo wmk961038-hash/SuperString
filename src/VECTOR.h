@@ -1,46 +1,48 @@
 #pragma once
 #include <bits/stdc++.h>
 #include <cassert>
+#define ASSERT(condition, message) assert((condition) && (message))
 // 用数组初始化
 template <typename T>
 class VECTOR
 {
 public:
-//基础构造
-    explicit VECTOR(T *pdata = nullptr, const size_t &size = 0, const size_t &capacity = 0) : _pdata(nullptr), _size(size), _capacity(capacity)
+    // 基础构造
+    explicit VECTOR(const T *pdata = nullptr, const size_t &length = 0, const size_t &capacity = 0) : _pdata(nullptr), _length(length), _capacity(capacity)
     {
-        assert(size <= capacity);
+        ASSERT(length < capacity, "the length and capacity value must obey __ length < capacity __ ! ");
         if (capacity != 0)
         {
             this->_pdata = new T[capacity];
-            if (size != 0)
+            if (length != 0)
             {
-                std::copy(pdata, pdata + size, _pdata);
-                this->_size = size;
+                std::copy(pdata, pdata + length, _pdata);
+                this->_length = length;
             }
         }
     };
-//从另一个对象构造
-    VECTOR(const VECTOR &other) : _pdata(nullptr), _size(other._size), _capacity(other._capacity)
+    // 从另一个对象构造
+    VECTOR(const VECTOR &other) : _pdata(nullptr), _length(other._length), _capacity(other._capacity)
     {
         this->_pdata = new T[other._capacity];
-        std::copy(other._pdata, other._pdata + other._size, this->_pdata);
+        std::copy(other._pdata, other._pdata + other._length, this->_pdata);
     }
-//从另一个对象赋值
+    // 从另一个对象赋值
     VECTOR &operator=(const VECTOR &other)
     {
         if (this != &other)
         {
             delete[] this->_pdata;
             this->_pdata = new T[other._capacity];
-            std::copy(other._pdata, other._pdata + other._size, this->_pdata);
+            std::copy(other._pdata, other._pdata + other._length, this->_pdata);
             this->_capacity = other._capacity;
-            this->_size = other._size;
+            this->_length = other._length;
         }
         return *this;
     }
 
-    ~VECTOR(){
+    ~VECTOR()
+    {
         delete[] this->_pdata;
     }
 
@@ -51,9 +53,9 @@ public:
 
     void showData() const
     {
-        for (int i = 0; i < this->_size; i++)
+        for (int i = 0; i < this->_length; i++)
         {
-            if (i != this->_size - 1)
+            if (i != this->_length - 1)
             {
                 std::cout << *(this->_pdata + i) << ',';
             }
@@ -67,7 +69,7 @@ public:
 
     size_t getSize() const
     {
-        return this->_size;
+        return this->_length;
     }
 
     size_t getCapacity() const
@@ -75,24 +77,33 @@ public:
         return this->_capacity;
     }
 
-    void setpdata(T *pdata, const size_t &size, const size_t &capacity)
+    void setpdata(T *pdata, const size_t &length, const size_t &capacity)
     {
-        this->_size = size;
+        this->_length = length;
         this->_capacity = capacity;
         this->_pdata = new T[capacity];
-        std::copy(pdata, pdata + size, this->_pdata);
-    }
-    
-//=====================================================================
-    bool isEmpty() const{
-        return (this->_size==0);
+        std::copy(pdata, pdata + length, this->_pdata);
     }
 
-    size_t length() const{
+    //=====================================================================
+    bool isEmpty() const
+    {
+        return (this->_length == 0);
+    }
+
+    size_t length() const
+    {
         return this->getSize();
     }
+
+    T &operator[](int i) const
+    {
+        ASSERT(i >= 0 && i < this->_capacity, "the index value must be lower than the capacity!");
+        return this->_pdata[i];
+    }
+
 protected:
     T *_pdata;
-    size_t _size;
+    size_t _length;
     size_t _capacity;
 };

@@ -2,3 +2,5 @@ main.exe
 /build
 /.vscode
 
+test.exe
+TEST.cpp

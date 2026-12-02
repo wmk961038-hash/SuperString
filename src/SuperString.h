@@ -2,30 +2,49 @@
 #include <bits/stdc++.h>
 #include "VECTOR.h"
 
-//不希望在元素中增加'/0'
+// 存储时在最后一个元素增加'\0'，capacity包括末尾的'\0'
+// pdata 必然不是nullptr，所有空字符串用{{'\0'},0,1}
 class SuperString : public VECTOR<char>
 {
 public:
-    SuperString(char *pdata = nullptr, const size_t &size = 0, const size_t &capacity = 0) : VECTOR<char>(pdata, size, capacity) {}
+    explicit SuperString(const char *pdata, const size_t &size, const size_t &capacity) : VECTOR<char>(pdata, size, capacity)
+    {
+        for (int i = this->_length; i < this->_capacity; i++)
+        {
+            this->_pdata[i] = '\0'; // 使用string风格，将所有处于[size,capacity-1]之间的所有字符赋值为'\0'
+        }
+    }
 
-    SuperString(const SuperString &other) : VECTOR<char>(other._pdata, other._size, other._capacity) {}
+    explicit SuperString(const char *pdata = "") : SuperString(pdata, std::strlen(pdata), std::strlen(pdata) + 1)
+    {
+    }
+
+    SuperString(const SuperString &other) : VECTOR<char>(other._pdata, other._length, other._capacity)
+    {
+        for (int i = this->_length; i < this->_capacity; i++)
+        {
+            this->_pdata[i] = '\0'; // 使用string风格，将所有处于[size,capacity-1]之间的所有字符赋值为'\0'
+        }
+    }
 
     SuperString &operator=(const SuperString &other)
     {
         if (this != &other)
         {
             this->_pdata = new char[other._capacity];
-            std::copy(other._pdata, other._pdata + other._size, this->_pdata);
-            this->_size = other._size;
+            std::copy(other._pdata, other._pdata + other._length, this->_pdata);
+            this->_length = other._length;
             this->_capacity = other._capacity;
+            for (int i = this->_length; i < this->_capacity; i++)
+            {
+                this->_pdata[i] = '\0'; // 使用string风格，将所有处于[size,capacity-1]之间的所有字符赋值为'\0'
+            }
         }
         return *this;
     }
 
-    // const char* c_str(){
-    //     static char* presult=new char[this->_size+1];
-    //     std::copy(this->_pdata,this->_pdata+this->_size,presult);
-    //     presult[this->_size+1]='/0';
-    //     return presult;
-    // }
+    const char *c_str()
+    {
+        return this->_pdata;
+    }
 };
