@@ -43,6 +43,43 @@ public:
         return *this;
     }
 
+    SuperString operator+(const SuperString &other) const
+    {
+        const size_t newLength = this->_length + other._length;
+        SuperString result("", 0, newLength + 1);
+
+        std::copy_n(this->_pdata, this->_length, result._pdata);
+        std::copy_n(other._pdata, other._length,
+                    result._pdata + this->_length);
+
+        result._pdata[newLength] = '\0';
+        result._length = newLength;
+
+        return result;
+    }
+
+    ~SuperString()
+    {
+        // std::cout << "Destructor is called" << std::endl;
+    }
+
+    //字符串内容相等即可，不需要地址相同
+    bool operator==(const SuperString& other){
+        bool flag_1=this->_capacity==other._capacity;
+        bool flag_2=this->_length==other._length;
+        bool flag_3=strcmp(this->_pdata,other._pdata)==0;
+        return flag_1&&flag_2&&flag_3;
+    }
+
+    bool operator!=(const SuperString& other){
+        return (this->_capacity!=other._capacity)||(this->_length!=other._length)||!(strcmp(this->_pdata,other._pdata)==0);
+    }
+
+    void showString() const
+    {
+        std::cout << "SuperString: " << this->_pdata << ", length: " << this->_length << ", capacity: " << this->_capacity << std::endl;
+    }
+
     const char *c_str()
     {
         return this->_pdata;

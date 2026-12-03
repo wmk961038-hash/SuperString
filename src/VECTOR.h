@@ -41,6 +41,19 @@ public:
         return *this;
     }
 
+
+
+    // void operator=(VECTOR&& other){
+    //     if(this!=&other){
+    //         delete[] this->_pdata;
+    //         this->_pdata=other._pdata;
+    //         this->_length=other._length;
+    //         this->_capacity=other._capacity;
+    //         other._length=0;
+    //         other._capacity=0;
+    //     }
+    // }
+
     ~VECTOR()
     {
         delete[] this->_pdata;
