@@ -63,16 +63,18 @@ public:
         // std::cout << "Destructor is called" << std::endl;
     }
 
-    //字符串内容相等即可，不需要地址相同
-    bool operator==(const SuperString& other){
-        bool flag_1=this->_capacity==other._capacity;
-        bool flag_2=this->_length==other._length;
-        bool flag_3=strcmp(this->_pdata,other._pdata)==0;
-        return flag_1&&flag_2&&flag_3;
+    // 字符串内容相等即可，不需要地址相同
+    bool operator==(const SuperString &other)
+    {
+        bool flag_1 = this->_capacity == other._capacity;
+        bool flag_2 = this->_length == other._length;
+        bool flag_3 = strcmp(this->_pdata, other._pdata) == 0;
+        return flag_1 && flag_2 && flag_3;
     }
 
-    bool operator!=(const SuperString& other){
-        return (this->_capacity!=other._capacity)||(this->_length!=other._length)||!(strcmp(this->_pdata,other._pdata)==0);
+    bool operator!=(const SuperString &other)
+    {
+        return (this->_capacity != other._capacity) || (this->_length != other._length) || !(strcmp(this->_pdata, other._pdata) == 0);
     }
 
     void showString() const
@@ -84,4 +86,15 @@ public:
     {
         return this->_pdata;
     }
+
+    SuperString substr(size_t start, size_t end) const
+    {
+    }
+
+
+    bool resize(int size = 0)
+    {
+    }
+
+    //友元函数重载运算符
 };

@@ -117,4 +117,59 @@ int main()
     {
         std::cout << "测试失败（比较逻辑异常）";
     }
+    std::cout << "\n10. 测试单字符处理：";
+    SuperString s16("a");
+    SuperString s17("b");
+    SuperString s18 = s16 + s17;
+    const bool singleOk =
+        s16.length() == 1 && std::string(s18.c_str()) == "ab";
+    if (singleOk)
+    {
+        std::cout << "测试通过（单字符：" << s16.c_str()
+                  << "，拼接：" << s18.c_str() << "）";
+        ++passCount;
+    }
+    else
+    {
+        std::cout << "测试失败（单字符构造/拼接异常）";
+    }
+
+    std::cout << "\n11. 测试长字符串构造：";
+    char longStr[1001];
+    for (int i = 0; i < 1000; ++i)
+    {
+        longStr[i] = 'A';
+    }
+    longStr[1000] = '\0';
+    SuperString s19(longStr);
+    if (s19.length() == 1000 && std::string(s19.c_str()).size() == 1000)
+    {
+        std::cout << "测试通过（长度：" << s19.length() << "）";
+        ++passCount;
+    }
+    else
+    {
+        std::cout << "测试失败（实际长度：" << s19.length() << "）";
+    }
+
+    std::cout << "\n12. 测试析构安全性：";
+    {
+        SuperString s20("temp");
+    }
+    std::cout << "测试通过（对象离开作用域）";
+    ++passCount;
+
+    // std::cout << "\n13. 测试 resize(0)：";
+    // SuperString s21("clear me");
+    // s21.resize(0);
+    // if (s21.isEmpty() && s21.length() == 0 &&
+    //     std::string(s21.c_str()).empty())
+    // {
+    //     std::cout << "测试通过（已清空）";
+    //     ++passCount;
+    // }
+    // else
+    // {
+    //     std::cout << "测试失败（清空后仍有数据）";
+    // }
 }

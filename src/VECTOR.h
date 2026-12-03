@@ -41,8 +41,6 @@ public:
         return *this;
     }
 
-
-
     // void operator=(VECTOR&& other){
     //     if(this!=&other){
     //         delete[] this->_pdata;
@@ -113,6 +111,10 @@ public:
     {
         ASSERT(i >= 0 && i < this->_capacity, "the index value must be lower than the capacity!");
         return this->_pdata[i];
+    }
+
+    size_t find(const char target) const
+    {
     }
 
 protected:
