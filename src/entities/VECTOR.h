@@ -62,13 +62,14 @@ public:
         return this->_pdata;
     }
 
-    void showData() const
+    void printData() const
     {
+        // 要求T必须重载 << 运算符
         for (int i = 0; i < this->_length; i++)
         {
             if (i != this->_length - 1)
             {
-                std::cout << *(this->_pdata + i) << ',';
+                std::cout << *(this->_pdata + i) << ' ';
             }
             else
             {
@@ -97,7 +98,7 @@ public:
     }
 
     //=====================================================================
-    bool isEmpty() const
+    virtual bool isEmpty() const
     {
         return (this->_length == 0);
     }
@@ -111,6 +112,14 @@ public:
     {
         ASSERT(i >= 0 && i < this->_capacity, "the index value must be lower than the capacity!");
         return this->_pdata[i];
+    }
+
+    void printInfo() const
+    {
+        std::cout << "Data: ";
+        (*this).printData();
+        std::cout << "Length: " << this->_length << std::endl;
+        std::cout << "Capacity: " << this->_capacity << std::endl;
     }
 
     size_t find(const char target) const

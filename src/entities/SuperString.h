@@ -77,24 +77,25 @@ public:
         return (this->_capacity != other._capacity) || (this->_length != other._length) || !(strcmp(this->_pdata, other._pdata) == 0);
     }
 
-    void showString() const
-    {
-        std::cout << "SuperString: " << this->_pdata << ", length: " << this->_length << ", capacity: " << this->_capacity << std::endl;
-    }
-
     const char *c_str()
     {
         return this->_pdata;
     }
 
+    // [start,end]
     SuperString substr(size_t start, size_t end) const
     {
+        char *result_pdata = new char[end - start + 2];
+        size_t result_length = end - start + 1;
+        size_t result_capacity = end - start + 2;
+        std::copy(this->_pdata + start, this->_pdata + end + 1, result_pdata);
+        SuperString result(result_pdata, result_length, result_capacity);
+        return result;
     }
 
-
-    bool resize(int size = 0)
+    SuperString& resize(int size = 0)
     {
     }
 
-    //友元函数重载运算符
+    // 友元函数重载运算符
 };
