@@ -1,9 +1,12 @@
 #include <bits/stdc++.h>
-#include "src/VECTOR.h"
-#include "src/SuperString.h"
+#include "src/entities/SuperString.h"
+#include "src/utils/test.h"
 int main()
 {
-    SuperString str1("hello");
-    SuperString str2=str1.substr(0,3);
-    str2.printInfo();
+    // test::testString();
+    SuperString str("hello");
+    std::string hello="hello";
+    const char* newpdata=hello.c_str();
+    str.setpdata(newpdata,3,10);
+    str.printInfo();
 }

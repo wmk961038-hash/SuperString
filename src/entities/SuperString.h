@@ -7,8 +7,12 @@
 class SuperString : public VECTOR<char>
 {
 public:
-    explicit SuperString(const char *pdata, const size_t &size, const size_t &capacity) : VECTOR<char>(pdata, size, capacity)
+    explicit SuperString(const char *pdata, const size_t &length, const size_t &capacity) : VECTOR<char>(pdata, length, capacity)
     {
+        if (length >= capacity)
+        {
+            throw std::invalid_argument("length必须小于capacity");
+        }
         for (int i = this->_length; i < this->_capacity; i++)
         {
             this->_pdata[i] = '\0'; // 使用string风格，将所有处于[size,capacity-1]之间的所有字符赋值为'\0'
@@ -25,6 +29,31 @@ public:
         {
             this->_pdata[i] = '\0'; // 使用string风格，将所有处于[size,capacity-1]之间的所有字符赋值为'\0'
         }
+    }
+
+    SuperString(SuperString &&other) noexcept
+    {
+        this->_pdata = other._pdata;
+        other._pdata = nullptr;
+        this->_length = other._length;
+        other._length = 0;
+        this->_capacity = other._capacity;
+        other._capacity = 0;
+    }
+
+    SuperString &operator=(SuperString &&other) noexcept
+    {
+        if (this != &other)
+        {
+            delete[] this->_pdata;
+            this->_pdata = other._pdata;
+            other._pdata = nullptr;
+            this->_length = other._length;
+            other._length = 0;
+            this->_capacity = other._capacity;
+            other._capacity = 0;
+        }
+        return *this;
     }
 
     SuperString &operator=(const SuperString &other)
@@ -77,7 +106,7 @@ public:
         return (this->_capacity != other._capacity) || (this->_length != other._length) || !(strcmp(this->_pdata, other._pdata) == 0);
     }
 
-    const char *c_str()
+    const char *c_str() const
     {
         return this->_pdata;
     }
@@ -85,6 +114,18 @@ public:
     // [start,end]
     SuperString substr(size_t start, size_t end) const
     {
+        if (start < 0)
+        {
+            throw std::out_of_range("start必须大于等于0");
+        }
+        if (end > this->_length - 1)
+        {
+            throw std::out_of_range("end必须小于等于SuperString长度");
+        }
+        if (start > end)
+        {
+            throw std::invalid_argument("end必须大于等于start");
+        }
         char *result_pdata = new char[end - start + 2];
         size_t result_length = end - start + 1;
         size_t result_capacity = end - start + 2;
@@ -93,9 +134,57 @@ public:
         return result;
     }
 
-    SuperString& resize(int size = 0)
+    void resize(int size)
     {
+        if (size < 0)
+        {
+            throw std::out_of_range("resize中传入的目标大小不得小于0");
+        }
+        char *newdata = new char[size + 1];
+        if ((size <= this->_length - 1) && (size >= 0))
+        {
+            std::copy(this->_pdata, this->_pdata + size, newdata);
+            this->_length = size;
+        }
+        else
+        {
+            std::copy(this->_pdata, this->_pdata + this->_length, newdata);
+        }
+        delete[] this->_pdata;
+        this->_pdata = newdata;
+        this->_capacity = size + 1;
+        for (int i = this->_length; i < this->_capacity; i++)
+        {
+            this->_pdata[i] = '\0'; // 使用string风格，将所有处于[size,capacity-1]之间的所有字符赋值为'\0'
+        }
     }
 
-    // 友元函数重载运算符
+    friend std::ostream &operator<<(std::ostream &out, const SuperString &superString)
+    {
+        out << superString.c_str();
+        return out;
+    }
+
+    friend std::istream &operator>>(std::istream &in, SuperString &superString)
+    {
+        std::string newString;
+        in >> newString;
+        SuperString newSuperString(newString.c_str());
+        superString = std::move(newSuperString);
+        return in;
+    }
+
+    void setpdata(const char *pdata, const size_t &length, const size_t &capacity) override
+    {
+        if (length >= capacity)
+        {
+            throw std::invalid_argument("length必须小于capacity");
+        }
+        this->_length = length;
+        this->_capacity = capacity;
+        char* newdata=new char[capacity];
+        std::copy(pdata,pdata+length,newdata);
+        delete this->_pdata;
+        this->_pdata=newdata;
+    }
 };

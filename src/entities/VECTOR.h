@@ -10,7 +10,10 @@ public:
     // 基础构造
     explicit VECTOR(const T *pdata = nullptr, const size_t &length = 0, const size_t &capacity = 0) : _pdata(nullptr), _length(length), _capacity(capacity)
     {
-        ASSERT(length < capacity, "the length and capacity value must obey __ length < capacity __ ! ");
+        if (length > capacity)
+        {
+            throw std::invalid_argument("length必须小于等于capacity");
+        }
         if (capacity != 0)
         {
             this->_pdata = new T[capacity];
@@ -41,17 +44,6 @@ public:
         return *this;
     }
 
-    // void operator=(VECTOR&& other){
-    //     if(this!=&other){
-    //         delete[] this->_pdata;
-    //         this->_pdata=other._pdata;
-    //         this->_length=other._length;
-    //         this->_capacity=other._capacity;
-    //         other._length=0;
-    //         other._capacity=0;
-    //     }
-    // }
-
     ~VECTOR()
     {
         delete[] this->_pdata;
@@ -79,7 +71,7 @@ public:
         std::cout << std::endl;
     }
 
-    size_t getSize() const
+    size_t getLength() const
     {
         return this->_length;
     }
@@ -89,12 +81,18 @@ public:
         return this->_capacity;
     }
 
-    void setpdata(T *pdata, const size_t &length, const size_t &capacity)
+    virtual void setpdata(const T *pdata, const size_t &length, const size_t &capacity)
     {
+        if (length > capacity)
+        {
+            throw std::invalid_argument("length必须小于等于capacity");
+        }
         this->_length = length;
         this->_capacity = capacity;
-        this->_pdata = new T[capacity];
-        std::copy(pdata, pdata + length, this->_pdata);
+        T* newdata=new T[capacity];
+        std::copy(pdata,pdata+length,newdata);
+        delete this->_pdata;
+        this->_pdata=newdata;
     }
 
     //=====================================================================
@@ -105,7 +103,7 @@ public:
 
     size_t length() const
     {
-        return this->getSize();
+        return this->getLength();
     }
 
     T &operator[](int i) const
@@ -122,8 +120,16 @@ public:
         std::cout << "Capacity: " << this->_capacity << std::endl;
     }
 
-    size_t find(const char target) const
+    long long find(const T target) const
     {
+        for (long long i = 0; i < this->_length; i++)
+        {
+            if (this->_pdata[i] == target)
+            {
+                return i;
+            }
+        }
+        return -1;
     }
 
 protected:
